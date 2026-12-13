@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-13",
+    "text": "New York",
+    "images": [
+      "photos/new-york-1.jpg",
+      "photos/new-york-2.jpg",
+      "photos/new-york-3.jpg"
+    ]
+  },
+  {
+    "date": "2026-12-13",
     "text": "小猫日常 🐱",
     "images": [
       "photos/2026-12-13-1.jpg",
