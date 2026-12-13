@@ -1,5 +1,45 @@
 [
   {
+    "date": "2026-12-13",
+    "text": "AI 创意合影 · 合成图片，非真实会面",
+    "images": [
+      "photos/2026-12-13-extra-2.webp",
+      "photos/2026-12-13-extra-4.webp"
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "text": "早期 Web3 项目记录 · 历史资料，非推广",
+    "images": [
+      "photos/2026-12-13-extra-1.webp",
+      "photos/2026-12-13-extra-10.webp"
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "text": "美食随记",
+    "images": [
+      "photos/2026-12-13-extra-8.webp",
+      "photos/2026-12-13-extra-9.webp"
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "text": "生活与旅行碎片",
+    "images": [
+      "photos/2026-12-13-extra-6.webp",
+      "photos/2026-12-13-extra-7.webp"
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "text": "编程与未来想象",
+    "images": [
+      "photos/2026-12-13-extra-5.webp",
+      "photos/2026-12-13-extra-3.webp"
+    ]
+  },
+  {
     "date": "2023",
     "text": "New York",
     "images": [
