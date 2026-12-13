@@ -1,5 +1,26 @@
 [
   {
+    "date": "2022",
+    "text": "California, USA · 约2022年",
+    "images": [
+      "photos/final-album-1.webp"
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "text": "校园回忆 · 老师与同学（发布日期）",
+    "images": [
+      "photos/final-album-2.webp"
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "text": "Quant Rail System · 量化模拟开发记录（发布日期）",
+    "images": [
+      "photos/final-album-3.webp"
+    ]
+  },
+  {
     "date": "2026-12-13",
     "text": "AI 创意合影 · 合成图片，非真实会面",
     "images": [
