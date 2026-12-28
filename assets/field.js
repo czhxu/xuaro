@@ -15,7 +15,7 @@ function wave(c,v) {
   const {w,h,t,dx,dy,dark,scale,N,full,spin=0,tilt=0,pulse=0,zoom=1}=v;
   const palette=dark
     ? [[74,118,211],[73,202,255],[30,97,255],[144,221,255],[51,88,255],[126,210,255],[61,124,255]]
-    : [[91,151,230],[6,96,240],[0,36,157],[65,198,255],[8,43,169],[46,128,238],[16,104,241]];
+    : [[91,151,230],[20,87,127],[9,44,78],[94,168,179],[28,61,97],[61,131,153],[31,95,129]];
   const width=Math.max(.57,scale*1.19);
   const n=N<110?132:184, m=N, X=new Float32Array(n+1), Y=new Float32Array(n+1);
   const shift=sin(.52*t),lift=sin(.43*t);
@@ -301,13 +301,13 @@ function size(){
     w=W*.74;h=H;left=W-w;top=0;
   }
   const scale=clamp(Math.min(w/950,h/600),.55,1.42);
-  view={w,h,left,top,scale,N:small?87:Math.min(166,Math.round(144*scale)+10)};
+  view={w,h,left,top,scale,N:small||navigator.hardwareConcurrency<=4?65:Math.min(166,Math.round(144*scale)+10)};
   paint();
 }
 function tick(now) {
   frame=0;
   if(!active())return;
-  if(last&&now-last<(small?1000/24:1000/30)-1){queue();return}
+  if(last&&now-last<(small||navigator.hardwareConcurrency<=4?1000/20:1000/30)-1){queue();return}
   const delta=last?clamp((now-last)*.001,0,.08):0;
   last=now;t+=delta*.75;impulse+=delta;
   const follow=1-exp(-5*delta);
@@ -410,7 +410,7 @@ const tiles=Array.from(document.querySelectorAll('.home-links a'),(link,i)=>{
   return ()=>{
     if(!c)return;
     c.setTransform(2,0,0,2,130,110);c.clearRect(-65,-55,130,110);
-    const blue=isDark()?[99,176,255]:[18,84,207];
+    const blue=isDark()?[99,176,255]:[25,78,112];
     for(let j=0;j<=29;j++){
       const a=j/29, b=a*TAU;
       c.beginPath();
