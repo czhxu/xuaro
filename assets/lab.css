@@ -31,3 +31,8 @@ html body main #lab{padding:clamp(36px,5vw,75px) 0;background:var(--paper);borde
 #feedback{overflow-wrap:anywhere}
 @media(max-width:870px){.bench{grid-template-columns:1fr}.scope{min-height:clamp(300px,70vw,450px)}.lab-top{gap:16px}}
 @media(max-width:480px){#lab button{font-size:13px;padding:8px 10px}.readout{font-size:11px}.controls{padding:17px}.exports{gap:5px}}
+#lab #play{background:var(--primary);color:var(--on-primary)}
+#lab .readout{width:fit-content;max-width:96%;left:50%;transform:translateX(-50%);padding:3px 9px;background:#071827db;white-space:nowrap;font-size:clamp(10px,2.5vw,13px)}
+#lab .switches{gap:6px}
+#lab #note{overflow-wrap:anywhere}
+@media(max-width:670px){#lab .switches{display:grid;grid-template-columns:repeat(3,1fr);width:100%}#lab .switches button{padding:6px 2px;font-size:12px}#lab .readout{white-space:normal;width:94%}}
