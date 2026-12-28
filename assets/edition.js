@@ -2,6 +2,13 @@
   const root = document.documentElement;
   const nav = document.getElementById('site-navigation');
   const menu = document.querySelector('.nav-menu');
+  if (nav && !nav.querySelector('a[href="/commerce/"],a[href="/en/commerce/"]')) {
+    const en = root.lang === 'en';
+    const link = document.createElement('a');
+    link.href = en ? '/en/commerce/' : '/commerce/';
+    link.textContent = en ? 'Commerce' : '商业平台';
+    nav.append(link);
+  }
   if (nav && menu) {
     const set = open => {
       nav.classList.toggle('is-open', open);

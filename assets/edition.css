@@ -134,3 +134,6 @@ html .foot nav a{padding-block:7px}
 @media(max-width:350px){html header .logo{font-size:16px;gap:4px}.nav-tools .nav-menu{font-size:0}.nav-tools .nav-menu i{font-size:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{html header,html .skip-link,html .q-filter{display:none!important}}
+
+/* Keep the expanded navigation readable on intermediate desktop widths. */
+@media(min-width:1101px){html header .links,html[lang=en] header .links{flex-wrap:wrap;gap:0 clamp(8px,1.1vw,18px)}}

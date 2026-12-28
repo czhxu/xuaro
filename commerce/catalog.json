@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "currency": null,
+  "checkout_enabled": false,
+  "contact": "contact@xuaro.com",
+  "products": [
+    {
+      "sku": "CSV-TOOL",
+      "zh": "CSV 数据分析工具定制",
+      "en": "Custom CSV analytics tool",
+      "zh_desc": "本地文件导入、统计汇总、图表与导出，按需求报价。",
+      "en_desc": "Local file import, summaries, charts and export; quoted per scope.",
+      "category": "software",
+      "status": "quote_only",
+      "price": null,
+      "inventory": null
+    },
+    {
+      "sku": "WEB-WIDGET",
+      "zh": "交互式网页组件",
+      "en": "Interactive web widget",
+      "zh_desc": "单页仪表盘、计算器、科学可视化。",
+      "en_desc": "Single-page dashboards, calculators and scientific visualizations.",
+      "category": "software",
+      "status": "quote_only",
+      "price": null,
+      "inventory": null
+    },
+    {
+      "sku": "STATIC-SITE",
+      "zh": "静态网站部署",
+      "en": "Static website deployment",
+      "zh_desc": "现有源码的静态托管、域名与 HTTPS 配置。",
+      "en_desc": "Static hosting, domain and HTTPS configuration for existing sources.",
+      "category": "deploy",
+      "status": "quote_only",
+      "price": null,
+      "inventory": null
+    },
+    {
+      "sku": "OSS-SETUP",
+      "zh": "开源应用安装配置",
+      "en": "Open-source application setup",
+      "zh_desc": "根据许可证、环境和具体项目评估安装及维护。",
+      "en_desc": "Installation and maintenance scoped by license, environment and project.",
+      "category": "deploy",
+      "status": "quote_only",
+      "price": null,
+      "inventory": null
+    }
+  ],
+  "modules": [
+    {
+      "id": "store",
+      "zh": "商城",
+      "en": "Store",
+      "path": "/store/"
+    },
+    {
+      "id": "tools",
+      "zh": "在线工具",
+      "en": "Tools",
+      "path": "/tools/"
+    },
+    {
+      "id": "intel",
+      "zh": "商业情报",
+      "en": "Intel",
+      "path": "/intel/"
+    },
+    {
+      "id": "domains",
+      "zh": "域名情报",
+      "en": "Domains",
+      "path": "/domains/"
+    },
+    {
+      "id": "deals",
+      "zh": "软件优惠",
+      "en": "Deals",
+      "path": "/deals/"
+    },
+    {
+      "id": "deploy",
+      "zh": "部署服务",
+      "en": "Deploy",
+      "path": "/deploy/"
+    },
+    {
+      "id": "bounty",
+      "zh": "开发悬赏",
+      "en": "Bounty",
+      "path": "/bounty/"
+    },
+    {
+      "id": "api",
+      "zh": "数据接口",
+      "en": "API",
+      "path": "/api/"
+    }
+  ]
+}
