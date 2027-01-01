@@ -1,0 +1,1 @@
+{"name":"xuaro-static-build","private":true,"scripts":{"build":"node bundle.cjs"},"devDependencies":{"esbuild":"0.28.2"}}

@@ -17,7 +17,7 @@ function wave(c,v) {
     ? [[74,118,211],[73,202,255],[30,97,255],[144,221,255],[51,88,255],[126,210,255],[61,124,255]]
     : [[91,151,230],[20,87,127],[9,44,78],[94,168,179],[28,61,97],[61,131,153],[31,95,129]];
   const width=Math.max(.57,scale*1.19);
-  const n=N<110?132:184, m=N, X=new Float32Array(n+1), Y=new Float32Array(n+1);
+  const n=v.calm?116:v.small&&!full?106:N<110?132:184, m=N, X=new Float32Array(n+1), Y=new Float32Array(n+1);
   const shift=sin(.52*t),lift=sin(.43*t);
   const cp=cos(spin),sp=sin(spin),ca=cos(tilt),sa=sin(tilt);
   // Keep all four projected corners inside the view, including on rotation.
@@ -31,6 +31,13 @@ function wave(c,v) {
       R=Math.min(R, w*.47*factor/(abs(x)+.0001), h*.47*factor/(abs(y)+.0001))
     }
   }
+  // Hoist values shared by all strands in this frame.
+  const waveX=new Float64Array(n+1), edge=new Float64Array(n+1);
+  for(let j=0;j<=n;j++){
+    const u=waveX[j]=full?j/n*1.02+.055:j/n*1.61-.46;
+    const q=(u-.015)*5.6;
+    edge[j]=.15*exp(-q*q);
+  }
   for(let i=0;i<=m;i++){
     const s=i/m, k=s*6, b=Math.min(5,k|0), z=s-.5;
     const p=mix(palette[b],palette[b+1],k-b);
@@ -42,10 +49,10 @@ function wave(c,v) {
     const ridge=.107-.058*cos(s*6.5+.5+t*.25),end=.32-.23*sin(s*5.3+.3*sin(t*.18));
     c.beginPath();
     for(let j=0;j<=n;j++){
-      const u=full?j/n*1.02+.055:j/n*1.61-.46;
-      const f=(u-center)*span, e=(u-far)*7.1, q=(u-.015)*5.6, r=(u-1.09+.14*s)*6.1;
+      const u=waveX[j];
+      const f=(u-center)*span, e=(u-far)*7.1, r=(u-1.09+.14*s)*6.1;
       let y=base-high*exp(-f*f)-ridge*exp(-e*e)+.036*sin(13*u+6*s+t*.39)
-        +.031*cos(9*u-3*s-t*.21)+.15*exp(-q*q)-end*exp(-r*r);
+        +.031*cos(9*u-3*s-t*.21)+edge[j]-end*exp(-r*r);
       if(pulse)y+=.097*pulse*cos((u-v.hit)*13-z*6);
       if(full) {
         // Rotate a finite strip of the graph in three dimensions.
@@ -178,7 +185,7 @@ if(!hero){
   };
   watchTheme(draw);
   if(window.ResizeObserver)new ResizeObserver(draw).observe(el);else window.addEventListener('resize',draw);
-  draw();return;
+  if(!window.ResizeObserver)draw();return;
 }
 const stage=hero.querySelector('.x-stage'),holder=stage.parentElement;
 const canvas=stage.querySelector('canvas');
@@ -216,7 +223,8 @@ const close=dialog.querySelector('button');
 const reset=document.createElement('button');
 reset.type='button';reset.className='x-reset';reset.innerHTML=icon(7)+resetText;bar.append(reset);
 const fx=[wave,cloud,orbit];
-let mode=0,paused=reduced.matches,full=false,inView=true;
+const constrained=!!navigator.connection?.saveData||navigator.hardwareConcurrency<=4||navigator.deviceMemory<=2;
+let mode=0,paused=reduced.matches||!!navigator.connection?.saveData,full=false,inView=true;
 const pref='xuaro-field-1';
 try{
   const chosen=JSON.parse(localStorage.getItem(pref));
@@ -291,7 +299,7 @@ function size(){
   W=canvas.clientWidth;H=canvas.clientHeight;
   if(!W||!H)return;
   small=compact.matches;
-  sizeCanvas(ctx,canvas,W,H,small?1.75:1.6);
+  sizeCanvas(ctx,canvas,W,H,full?1.75:constrained?1.2:small?1.5:1.6);
   let w,h,left,top;
   if(full){
     w=W;h=H;left=top=0;
@@ -301,13 +309,13 @@ function size(){
     w=W*.74;h=H;left=W-w;top=0;
   }
   const scale=clamp(Math.min(w/950,h/600),.55,1.42);
-  view={w,h,left,top,scale,N:small||navigator.hardwareConcurrency<=4?65:Math.min(166,Math.round(144*scale)+10)};
+  view={w,h,left,top,scale,N:full?(small||constrained?65:Math.min(166,Math.round(144*scale)+10)):constrained?46:small?57:Math.min(124,Math.round(110*scale)+10)};
   paint();
 }
 function tick(now) {
   frame=0;
   if(!active())return;
-  if(last&&now-last<(small||navigator.hardwareConcurrency<=4?1000/20:1000/30)-1){queue();return}
+  if(last&&now-last<(constrained&&!full?1000/15:small||constrained?1000/20:1000/30)-1){queue();return}
   const delta=last?clamp((now-last)*.001,0,.08):0;
   last=now;t+=delta*.75;impulse+=delta;
   const follow=1-exp(-5*delta);
@@ -318,7 +326,7 @@ function active(){return !paused&&!document.hidden&&(full||inView)}
 function queue(){if(!frame&&active())frame=requestAnimationFrame(tick)}
 function sync(){
   if(frame)cancelAnimationFrame(frame);
-  frame=last=0;paint();queue();
+  frame=last=0;if(!document.hidden&&(full||inView))queue();
 }
 function zero(){
   px=py=dx=dy=spin=tilt=0;impulse=10;drag=null;canvas.classList.remove('is-dragging');
@@ -387,21 +395,22 @@ canvas.addEventListener('pointerup',e=>{
 });
 canvas.addEventListener('pointercancel',()=>{drag=null;canvas.classList.remove('is-dragging')});
 compact.addEventListener?.('change',size);
-if('ResizeObserver' in window)new ResizeObserver(size).observe(canvas);
+if('ResizeObserver' in window)new ResizeObserver(()=>{if(W!==canvas.clientWidth||H!==canvas.clientHeight)size()}).observe(canvas);
 else window.addEventListener('resize',size);
 if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
-  inView=entries[0].isIntersecting;sync()
+  const next=entries[entries.length-1].isIntersecting;if(inView!==next){inView=next;sync()}
 }).observe(hero);
 reduced.addEventListener?.('change',()=>{
   if(reduced.matches){paused=true;zero();syncTools();sync()}
 });
 document.addEventListener('visibilitychange',sync);
-window.addEventListener('pageshow',sync);
+window.addEventListener('pageshow',e=>{if(e.persisted)sync()});
 if(typeof dialog.showModal!=='function')open.hidden=true;
 watchTheme(paint);
 syncTools();size();queue();
 
 // Static line studies echo the main field without adding any animation loops.
+function mountTiles(){
 const tiles=Array.from(document.querySelectorAll('.home-links a'),(link,i)=>{
   const art=document.createElement('canvas');
   art.width=260;art.height=220;art.setAttribute('aria-hidden','true');
@@ -438,5 +447,13 @@ const tiles=Array.from(document.querySelectorAll('.home-links a'),(link,i)=>{
 });
 const repaintTiles=()=>tiles.forEach(paintTile=>paintTile());
 repaintTiles();watchTheme(repaintTiles);
+}
+const gallery=document.querySelector('.home-links');
+if(gallery&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(entries=>{
+    if(entries.some(e=>e.isIntersecting)){io.disconnect();mountTiles()}
+  },{rootMargin:'240px'});
+  io.observe(gallery);
+}else if(gallery)mountTiles();
 
 })();

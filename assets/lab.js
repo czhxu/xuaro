@@ -182,7 +182,10 @@ canvas.onclick=e=>{
 
 function draw(){if(!w)return;c.fillStyle='#071827';c.fillRect(0,0,w,h);if(mode==='fourier')fourier();else if(mode==='orbit')orbit();else if(modes[mode])field();else chaos?attractor():chart()}
 function resize(){
- w=canvas.clientWidth;h=canvas.clientHeight;const d=Math.min(devicePixelRatio,2);
+ const width=canvas.clientWidth,height=canvas.clientHeight;
+ const d=Math.min(devicePixelRatio,2);
+ if(w===width&&h===height&&canvas.width===Math.floor(width*d)&&canvas.height===Math.floor(height*d))return;
+ w=width;h=height;
  canvas.width=w*d;canvas.height=h*d;c.setTransform(d,0,0,d,0,0);draw()
 }
 function tick(now){frame=0;if(paused||document.hidden||!active)return;
@@ -230,7 +233,7 @@ $('share').onclick=async()=>{
  keys.forEach(k=>url.searchParams.set(k,read(k)));url.searchParams.set('seed',seed);}
  try{await navigator.clipboard.writeText(url.href);put('feedback',t('已复制实验参数链接','Experiment settings copied'))}catch{put('feedback',url.href)}
 };
-choose(params.get('exp'),true);resize();new ResizeObserver(resize).observe(canvas);
-new IntersectionObserver(([entry])=>{active=entry.isIntersecting;sync()}).observe(canvas);
+choose(params.get('exp'),true);resize();if(window.ResizeObserver)new ResizeObserver(resize).observe(canvas);else window.addEventListener("resize",resize);
+if(window.IntersectionObserver)new IntersectionObserver(([entry])=>{active=entry.isIntersecting;sync()}).observe(canvas);else{active=true;sync()}
 document.addEventListener('visibilitychange',sync);motion.addEventListener?.('change',()=>{if(motion.matches){paused=true;sync()}});
 })();

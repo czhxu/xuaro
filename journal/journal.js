@@ -137,7 +137,7 @@
     return box;
   }
 
-  fetch('./posts.json', {cache:'no-cache'}).then(response => {
+  fetch('./posts.json').then(response => {
     if (!response.ok) throw new Error('posts unavailable');
     return response.json();
   }).then(posts => {

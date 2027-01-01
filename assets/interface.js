@@ -1,5 +1,8 @@
 (()=>{
 'use strict';
+// Older Worker versions can still include the original file in the bridge.
+if(window.__xuaroInterface)return;
+window.__xuaroInterface=true;
 const $=q=>document.querySelector(q),all=q=>Array.from(document.querySelectorAll(q)),en=document.documentElement.lang==='en',t=(z,e)=>en?e:z,mod=document.body.dataset.module;
 const glyph={
  store:'M4 8h16l1 13H3L4 8Zm4 1V6a4 4 0 0 1 8 0v3M8 14q4 5 8 0',
@@ -76,10 +79,17 @@ if(host&&typeof HTMLDialogElement!=='undefined'){
 if($('.q-article,.x-journal,.page-main,.exchange')){
  const top=button('up',t('回到顶部','Back to top'));top.classList.add('xi-up');document.body.append(top);top.onclick=()=>{window.scrollTo(0,0);$('.logo,.home')?.focus({preventScroll:true})};
  const toc=all('.q-toc a'),bar=document.createElement('div');bar.className='xi-progress';if(toc.length)document.body.append(bar);
- const update=()=>{top.hidden=scrollY<innerHeight*.7;if(!toc.length)return;
+ const headings=toc.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
+ let current,scheduled=false;
+ const update=()=>{scheduled=false;const show=scrollY>=innerHeight*.7;
+ if(top.hidden===show)top.hidden=!show;
+ if(!toc.length)return;
  bar.style.transform='scaleX('+Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')';
- const active=toc.filter(a=>$(a.hash)?.getBoundingClientRect().top<150).pop()||toc[0];toc.forEach(a=>a.classList.toggle('reading',a===active))};
- update();addEventListener('scroll',update,{passive:true});addEventListener('resize',update);
+ let i=headings.length-1;
+ while(i>0&&(!headings[i]||headings[i].getBoundingClientRect().top>=150))i--;
+ if(current!==toc[i]){current?.classList.remove('reading');current=toc[i];current?.classList.add('reading')}};
+ const schedule=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update)}};
+ update();addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);
 }
 if($('#inquiry')){
  const jump=document.createElement('a');jump.className='xi-cart';jump.href='#inquiry';$('.hero').after(jump);
