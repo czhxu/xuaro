@@ -1,80 +1,92 @@
-/* XUARO / local glass controls, 2027-01-01. No layout or JavaScript changes. */
-html body[data-x-glass="1"]{
-  --lg-header-solid:#f8f8f4;--lg-header:rgba(248,248,244,.78);
-  --lg-rim:rgba(104,143,172,.25);--lg-highlight:rgba(255,255,255,.93);
-  --lg-nav-shadow:0 3px 18px rgba(23,63,93,.065);
-  --lg-ai-solid:#f3f8fd;--lg-ai-ink:#233a69;
-  --lg-ai-film:linear-gradient(146deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.52) 36%,rgba(220,237,255,.68) 100%);
-  --lg-ai-light:inset 0 1px 1px rgba(255,255,255,.96),inset 0 -1px 1px rgba(136,179,232,.23),0 4px 16px rgba(39,85,144,.12);
-  --lg-dialog-solid:#fffefa;--lg-dialog:rgba(255,254,250,.91);
+/* XUARO / Liquid glass 2.0 (2027-01-01). Only existing home controls; no new JS. */
+html:root body[data-x-glass="1"]{
+ --lg-nav-solid:#f8f8f4;--lg-nav-film:radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.82),transparent 42%),linear-gradient(145deg,rgba(255,255,255,.70),rgba(232,240,249,.50) 62%,rgba(255,255,255,.76));
+ --lg-rim:rgba(109,153,191,.42);--lg-glint:rgba(255,255,255,.95);--lg-lower:rgba(108,151,192,.20);
+ --lg-float:0 8px 25px rgba(22,64,104,.12),0 2px 6px rgba(24,54,84,.08);
+ --lg-ai-solid:#eef6fe;--lg-ai-ink:#233a69;
+ --lg-ai-film:radial-gradient(ellipse at 24% -15%,rgba(255,255,255,.99),transparent 62%),radial-gradient(ellipse at 98% 85%,rgba(164,210,255,.60),transparent 63%),linear-gradient(145deg,rgba(250,253,255,.87),rgba(212,232,253,.50));
+ --lg-ai-rim:rgba(83,149,211,.46);--lg-ai-shadow:0 7px 18px rgba(49,109,169,.20),0 2px 5px rgba(28,66,112,.10);
+ --lg-dialog-solid:#fffefa;--lg-dialog:linear-gradient(153deg,rgba(255,255,255,.98),rgba(238,247,255,.90));
+ --lg-active:linear-gradient(150deg,rgba(255,255,255,.84),rgba(207,230,252,.70));
 }
-html[data-theme=dark] body[data-x-glass="1"]{
-  --lg-header-solid:#09121c;--lg-header:rgba(9,18,28,.83);
-  --lg-rim:rgba(164,205,236,.26);--lg-highlight:rgba(200,229,255,.19);
-  --lg-nav-shadow:0 4px 19px rgba(0,0,0,.20);
-  --lg-ai-solid:#182f45;--lg-ai-ink:#f0f5ff;
-  --lg-ai-film:linear-gradient(146deg,rgba(59,91,125,.83) 0%,rgba(19,39,60,.73) 45%,rgba(24,56,83,.85) 100%);
-  --lg-ai-light:inset 0 1px 1px rgba(213,240,255,.24),inset 0 -1px 1px rgba(111,181,226,.16),0 5px 18px rgba(0,0,0,.27);
-  --lg-dialog-solid:#101e2a;--lg-dialog:rgba(16,30,42,.94);
+html:root[data-theme=dark] body[data-x-glass="1"]{
+ --lg-nav-solid:#09121c;--lg-nav-film:radial-gradient(ellipse at 14% 0%,rgba(171,214,255,.17),transparent 44%),linear-gradient(145deg,rgba(28,48,70,.81),rgba(10,22,36,.73) 62%,rgba(23,43,64,.86));
+ --lg-rim:rgba(150,200,241,.33);--lg-glint:rgba(222,242,255,.32);--lg-lower:rgba(111,186,241,.17);
+ --lg-float:0 9px 28px rgba(0,0,0,.30),0 2px 6px rgba(0,0,0,.23);
+ --lg-ai-solid:#182f45;--lg-ai-ink:#f0f5ff;
+ --lg-ai-film:radial-gradient(ellipse at 22% -10%,rgba(181,225,255,.34),transparent 61%),radial-gradient(ellipse at 100% 88%,rgba(54,127,220,.38),transparent 65%),linear-gradient(145deg,rgba(47,76,109,.82),rgba(15,32,51,.83));
+ --lg-ai-rim:rgba(141,193,250,.50);--lg-ai-shadow:0 8px 21px rgba(0,0,0,.37),0 1px 6px rgba(38,131,207,.20);
+ --lg-dialog-solid:#101e2a;--lg-dialog:linear-gradient(153deg,rgba(30,51,74,.96),rgba(12,26,42,.95));
+ --lg-active:linear-gradient(150deg,rgba(85,137,195,.32),rgba(21,50,83,.66));
 }
-/* Opaque, legible baseline. Only the existing sticky header, entry and dialog. */
+/* A floating glass shell inside the existing sticky header. No changes to
+   header height, nav width, logo, hit targets, URLs or mobile menu placement. */
 html:root body[data-x-glass="1"]>header:not(.top){
-  background:var(--lg-header-solid);
-  border-bottom-color:var(--lg-rim);
-  box-shadow:inset 0 1px 0 var(--lg-highlight),var(--lg-nav-shadow);
-  -webkit-backdrop-filter:none;backdrop-filter:none;
+ background:transparent;border-bottom-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
 }
-html body[data-x-glass="1"] .hero .x-community-strip a.uanoLaunch[href*="/hub/lab/"]{
-  color:var(--lg-ai-ink);
-  background:var(--lg-ai-solid);
-  border:1px solid var(--lg-rim);
-  box-shadow:var(--lg-ai-light);
-  -webkit-backdrop-filter:none;backdrop-filter:none;
+html:root body[data-x-glass="1"]>header:not(.top)::before{
+ content:"";position:absolute;inset:5px clamp(9px,1.9vw,30px);z-index:-1;pointer-events:none;border-radius:24px;
+ background:var(--lg-nav-solid);border:1px solid var(--lg-rim);
+ box-shadow:inset 0 1.5px 1px var(--lg-glint),inset 0 -1.5px 2px var(--lg-lower),var(--lg-float);
 }
-html body[data-x-glass="1"] dialog.xi-finder{
-  background:var(--lg-dialog-solid);
-  border-color:var(--lg-rim);
-  box-shadow:inset 0 1px 0 var(--lg-highlight),0 24px 66px rgba(7,26,48,.24);
-  -webkit-backdrop-filter:none;backdrop-filter:none;
+html:root body[data-x-glass="1"]>header:not(.top)::after{
+ content:"";position:absolute;left:calc(clamp(9px,1.9vw,30px) + 22px);right:calc(clamp(9px,1.9vw,30px) + 22px);top:7px;height:1px;
+ background:linear-gradient(90deg,transparent,var(--lg-glint) 16%,var(--lg-glint) 52%,transparent 92%);pointer-events:none;
 }
-/* Actual CSS backdrop compositing where available. No animated shaders, no JS. */
+html:root body[data-x-glass="1"]>header:not(.top)>.nav{position:relative;z-index:1}
+html:root body[data-x-glass="1"]>header:not(.top) .links a[aria-current=page]{
+ background:var(--lg-active);border-radius:13px;box-shadow:inset 0 1px 0 var(--lg-glint),0 2px 7px var(--lg-lower);
+}
+/* Thick rim and static specular highlights make the existing UANO icon
+   look contained inside a glass capsule. The button remains the same link. */
+html:root body[data-x-glass="1"] .hero .x-community-strip a.uanoLaunch[href*="/hub/lab/"]{
+ position:relative;isolation:isolate;border-radius:999px;border:1px solid var(--lg-ai-rim);
+ background:var(--lg-ai-solid);color:var(--lg-ai-ink);
+ box-shadow:inset 0 2px 1px var(--lg-glint),inset 0 -2px 2px var(--lg-lower),var(--lg-ai-shadow);
+ -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+html:root body[data-x-glass="1"] .hero .x-community-strip a.uanoLaunch[href*="/hub/lab/"]::after{
+ content:"";position:absolute;left:15%;right:15%;top:2px;height:4px;border-radius:100%;
+ background:linear-gradient(90deg,transparent,var(--lg-glint) 28%,var(--lg-glint) 68%,transparent);opacity:.84;pointer-events:none;
+}
+html:root body[data-x-glass="1"] dialog.xi-finder{
+ background:var(--lg-dialog-solid);border-radius:22px;border-color:var(--lg-rim);
+ box-shadow:inset 0 1.5px 0 var(--lg-glint),inset 0 -1px 1px var(--lg-lower),0 25px 80px rgba(7,26,48,.30);
+ -webkit-backdrop-filter:none;backdrop-filter:none;
+}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  html:root body[data-x-glass="1"]>header:not(.top){
-    background:var(--lg-header);
-    -webkit-backdrop-filter:blur(14px) saturate(1.16);
-    backdrop-filter:blur(14px) saturate(1.16);
-  }
-  html body[data-x-glass="1"] .hero .x-community-strip a.uanoLaunch[href*="/hub/lab/"]{
-    background:var(--lg-ai-film);
-    -webkit-backdrop-filter:blur(8px) saturate(1.1);
-    backdrop-filter:blur(8px) saturate(1.1);
-  }
-  html body[data-x-glass="1"] dialog.xi-finder[open]{
-    background:var(--lg-dialog);
-    -webkit-backdrop-filter:blur(12px) saturate(1.1);
-    backdrop-filter:blur(12px) saturate(1.1);
-  }
-  @media(max-width:860px){
-    html:root body[data-x-glass="1"]>header:not(.top){
-      -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-    }
-    html body[data-x-glass="1"] .hero .x-community-strip a.uanoLaunch[href*="/hub/lab/"]{
-      -webkit-backdrop-filter:none;backdrop-filter:none;
-    }
-  }
+ html:root body[data-x-glass="1"]>header:not(.top)::before{
+  background:var(--lg-nav-film);-webkit-backdrop-filter:blur(14px) saturate(1.23);backdrop-filter:blur(14px) saturate(1.23)
+ }
+ html:root body[data-x-glass="1"] .hero .x-community-strip a.uanoLaunch[href*="/hub/lab/"]{
+  background:var(--lg-ai-film);-webkit-backdrop-filter:blur(8px) saturate(1.18);backdrop-filter:blur(8px) saturate(1.18)
+ }
+ html:root body[data-x-glass="1"] dialog.xi-finder[open]{
+  background:var(--lg-dialog);-webkit-backdrop-filter:blur(12px) saturate(1.1);backdrop-filter:blur(12px) saturate(1.1)
+ }
+ @media(max-width:860px){
+  html:root body[data-x-glass="1"]>header:not(.top)::before{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  html:root body[data-x-glass="1"] .hero .x-community-strip a.uanoLaunch[href*="/hub/lab/"]{-webkit-backdrop-filter:none;backdrop-filter:none}
+ }
 }
-/* A single static edge response; keep original hit target, text, logo and destination. */
+@media(max-width:860px){
+ html:root body[data-x-glass="1"]>header:not(.top)::before{inset:3px 5px;border-radius:20px}
+ html:root body[data-x-glass="1"]>header:not(.top)::after{left:22px;right:22px;top:5px}
+ /* Gradient still works without mobile backdrop compositing. */
+ html:root body[data-x-glass="1"] .hero .x-community-strip a.uanoLaunch[href*="/hub/lab/"]{
+  background:var(--lg-ai-film),var(--lg-ai-solid)
+ }
+}
 @media(hover:hover) and (pointer:fine){
-  html body[data-x-glass="1"] .hero .x-community-strip a.uanoLaunch[href*="/hub/lab/"]:hover{
-    color:var(--lg-ai-ink);border-color:var(--lg-highlight);
-    box-shadow:var(--lg-ai-light),0 0 0 2px var(--lg-rim);
-  }
+ html:root body[data-x-glass="1"] .hero .x-community-strip a.uanoLaunch[href*="/hub/lab/"]:hover{
+  color:var(--lg-ai-ink);border-color:var(--lg-glint);box-shadow:inset 0 2px 1px var(--lg-glint),inset 0 -2px 2px var(--lg-lower),var(--lg-ai-shadow),0 0 0 2px var(--lg-rim);
+ }
 }
 @media(prefers-reduced-transparency:reduce),(forced-colors:active){
-  html:root body[data-x-glass="1"]>header:not(.top){background:var(--lg-header-solid);-webkit-backdrop-filter:none;backdrop-filter:none}
-  html body[data-x-glass="1"] .hero .x-community-strip a.uanoLaunch[href*="/hub/lab/"]{background:var(--lg-ai-solid);-webkit-backdrop-filter:none;backdrop-filter:none}
-  html body[data-x-glass="1"] dialog.xi-finder[open]{background:var(--lg-dialog-solid);-webkit-backdrop-filter:none;backdrop-filter:none}
+ html:root body[data-x-glass="1"]>header:not(.top)::before{background:var(--lg-nav-solid);-webkit-backdrop-filter:none;backdrop-filter:none}
+ html:root body[data-x-glass="1"] .hero .x-community-strip a.uanoLaunch[href*="/hub/lab/"]{background:var(--lg-ai-solid);-webkit-backdrop-filter:none;backdrop-filter:none}
+ html:root body[data-x-glass="1"] dialog.xi-finder[open]{background:var(--lg-dialog-solid);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @media(prefers-reduced-motion:reduce){
-  html body[data-x-glass="1"] .hero .x-community-strip a.uanoLaunch[href*="/hub/lab/"]{transition:none!important;transform:none!important;translate:none!important;scale:none!important}
+ html:root body[data-x-glass="1"] .hero .x-community-strip a.uanoLaunch[href*="/hub/lab/"]{transition:none!important;transform:none!important;translate:none!important;scale:none!important}
 }
